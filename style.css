@@ -1,16 +1,33 @@
 :root {
-    --white: #ffffff;
-    --off-white: #f4f5f7; /* خلفية رمادي فاتح هادي عشان الكارت الأبيض يبرز */
-    --gold-light: #e2c265;
+    --bg-body: #f4f5f7;
+    --bg-card: #ffffff;
+    --bg-header: rgba(255, 255, 255, 0.95);
+    --bg-hero: radial-gradient(circle at top, #ffffff 0%, #f8f6f0 100%);
+    --bg-img: linear-gradient(145deg, #f8f6f0, #ebe6d8);
+    --text-main: #18181b;
+    --text-muted: #52525b;
     --gold: #c59b27;
     --gold-dark: #9e7513;
     --gold-gradient: linear-gradient(135deg, #d4af37 0%, #aa7c11 100%);
-    --dark: #18181b;
-    --gray: #52525b;
     --border: #e5e7eb;
     --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.05);
     --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.08);
     --shadow-gold: 0 8px 20px rgba(170, 124, 17, 0.25);
+}
+
+/* ألوان الدارك مود */
+body.dark-mode {
+    --bg-body: #0f0f11;
+    --bg-card: #1a1a1f;
+    --bg-header: rgba(26, 26, 31, 0.95);
+    --bg-hero: radial-gradient(circle at top, #1f1f26 0%, #0f0f11 100%);
+    --bg-img: linear-gradient(145deg, #25252b, #17171b);
+    --text-main: #f4f4f5;
+    --text-muted: #a1a1aa;
+    --gold-dark: #e2c265;
+    --border: #2c2c35;
+    --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.55);
 }
 
 * {
@@ -25,9 +42,10 @@ html {
 }
 
 body {
-    background-color: var(--off-white);
-    color: var(--dark);
+    background-color: var(--bg-body);
+    color: var(--text-main);
     line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .container {
@@ -38,7 +56,7 @@ body {
 
 /* الهيدر */
 header {
-    background-color: rgba(255, 255, 255, 0.95);
+    background-color: var(--bg-header);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow-sm);
@@ -51,14 +69,15 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 18px 0;
+    padding: 15px 0;
 }
 
 .logo {
     font-size: 1.65rem;
     font-weight: 800;
-    color: var(--dark);
+    color: var(--text-main);
     text-decoration: none;
+    letter-spacing: 0.5px;
 }
 
 .logo span {
@@ -67,31 +86,70 @@ header {
     -webkit-text-fill-color: transparent;
 }
 
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
 nav a {
     text-decoration: none;
-    color: var(--dark);
+    color: var(--text-main);
     font-weight: 600;
-    margin-right: 25px;
-    transition: color 0.3s ease;
+    transition: color 0.25s ease;
 }
 
 nav a:hover {
     color: var(--gold-dark);
 }
 
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ctrl-btn {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 36px;
+}
+
+.ctrl-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold-dark);
+}
+
 /* الـ Hero */
 .hero {
-    background: radial-gradient(circle at top, #ffffff 0%, #f8f6f0 100%);
+    background: var(--bg-hero);
     padding: 90px 0;
     text-align: center;
     border-bottom: 1px solid var(--border);
 }
 
 .hero h1 {
-    font-size: 2.9rem;
+    font-size: 2.8rem;
     font-weight: 800;
     margin-bottom: 16px;
-    color: var(--dark);
+    color: var(--text-main);
 }
 
 .hero h1 span {
@@ -102,7 +160,7 @@ nav a:hover {
 
 .hero p {
     font-size: 1.15rem;
-    color: var(--gray);
+    color: var(--text-muted);
     max-width: 650px;
     margin: 0 auto 32px;
 }
@@ -110,7 +168,7 @@ nav a:hover {
 .btn-primary {
     display: inline-block;
     background: var(--gold-gradient);
-    color: var(--white);
+    color: #ffffff;
     padding: 13px 38px;
     border-radius: 30px;
     text-decoration: none;
@@ -152,8 +210,8 @@ nav a:hover {
 }
 
 .filter-btn {
-    background-color: var(--white);
-    color: var(--dark);
+    background-color: var(--bg-card);
+    color: var(--text-main);
     border: 1px solid var(--border);
     padding: 9px 22px;
     border-radius: 25px;
@@ -171,7 +229,7 @@ nav a:hover {
 
 .filter-btn.active {
     background: var(--gold-gradient);
-    color: var(--white);
+    color: #ffffff;
     border-color: transparent;
     box-shadow: var(--shadow-gold);
 }
@@ -184,8 +242,8 @@ nav a:hover {
 }
 
 .bike-card {
-    background-color: var(--white);
-    border: 1px solid rgba(0, 0, 0, 0.04);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
     border-radius: 16px;
     overflow: hidden;
     box-shadow: var(--shadow-sm);
@@ -202,7 +260,7 @@ nav a:hover {
 .bike-img {
     width: 100%;
     height: 195px;
-    background: linear-gradient(145deg, #f8f6f0, #ebe6d8);
+    background: var(--bg-img);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -216,12 +274,17 @@ nav a:hover {
     top: 12px;
     right: 12px;
     background: var(--gold-gradient);
-    color: var(--white);
+    color: #ffffff;
     font-size: 0.78rem;
     font-weight: 700;
     padding: 5px 14px;
     border-radius: 20px;
     box-shadow: var(--shadow-sm);
+}
+
+html[dir="ltr"] .bike-badge {
+    right: auto;
+    left: 12px;
 }
 
 .bike-info {
@@ -235,12 +298,12 @@ nav a:hover {
     font-size: 1.25rem;
     font-weight: 700;
     margin-bottom: 6px;
-    color: var(--dark);
+    color: var(--text-main);
 }
 
 .bike-specs {
     font-size: 0.92rem;
-    color: var(--gray);
+    color: var(--text-muted);
     margin-bottom: 16px;
 }
 
@@ -257,13 +320,17 @@ nav a:hover {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background-color: var(--dark);
-    color: var(--white);
+    background-color: #18181b;
+    color: #ffffff;
     text-decoration: none;
     padding: 11px;
     border-radius: 10px;
     font-weight: 600;
     transition: all 0.25s ease;
+}
+
+body.dark-mode .btn-whatsapp {
+    background-color: #2c2c35;
 }
 
 .btn-whatsapp:hover {
@@ -273,7 +340,7 @@ nav a:hover {
 
 /* الفوتر */
 footer {
-    background-color: var(--white);
+    background-color: var(--bg-card);
     border-top: 1px solid var(--border);
     padding-top: 55px;
     margin-top: 50px;
@@ -300,7 +367,7 @@ footer {
 }
 
 .footer-brand p {
-    color: var(--gray);
+    color: var(--text-muted);
     font-size: 0.95rem;
 }
 
@@ -315,7 +382,7 @@ footer {
     border-radius: 50%;
     border: 1.5px solid var(--gold);
     color: var(--gold-dark);
-    background-color: var(--white);
+    background-color: var(--bg-card);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -328,7 +395,7 @@ footer {
 .social-icon:hover {
     background: var(--gold-gradient);
     border-color: transparent;
-    color: var(--white);
+    color: #ffffff;
     transform: translateY(-3px);
     box-shadow: var(--shadow-gold);
 }
@@ -338,13 +405,16 @@ footer {
     padding: 18px 0;
     border-top: 1px solid var(--border);
     font-size: 0.9rem;
-    color: var(--gray);
+    color: var(--text-muted);
 }
 
 /* للموبايل */
 @media (max-width: 768px) {
+    nav {
+        display: none;
+    }
     .hero h1 {
-        font-size: 2.1rem;
+        font-size: 2rem;
     }
     .footer-content {
         flex-direction: column;
