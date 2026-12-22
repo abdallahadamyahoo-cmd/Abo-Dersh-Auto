@@ -3,10 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>أبو درش للموتسيكلات | Abu Darsh</title>
-    <!-- خط عربي شيك -->
+    <title>Auto Dersh | أوتو درش للموتسيكلات</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <!-- أيقونات Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -15,39 +13,48 @@
     <!-- الهيدر -->
     <header>
         <div class="container nav-container">
-            <a href="#" class="logo">أبو درش <span>للموتسيكلات</span></a>
-            <nav>
-                <a href="#catalog">الموديلات</a>
-                <a href="#contact">تواصل معنا</a>
-            </nav>
+            <a href="#" class="logo">Auto <span>Dersh</span></a>
+            
+            <div class="nav-right">
+                <nav>
+                    <a href="#catalog" data-i18n="nav_models">الموديلات</a>
+                    <a href="#contact" data-i18n="nav_contact">تواصل معنا</a>
+                </nav>
+                <div class="header-controls">
+                    <button id="langToggle" class="ctrl-btn" aria-label="Change Language">EN</button>
+                    <button id="themeToggle" class="ctrl-btn" aria-label="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
         </div>
     </header>
 
     <!-- الجزء الرئيسي (Hero) -->
     <section class="hero">
         <div class="container hero-content">
-            <h1>اركب مكنتك الصح مع <span>أبو درش</span></h1>
-            <p>أقوى تشكيلة موتسيكلات في مصر بأفضل الأسعار وحالة الزيرو. اختار الماركة اللي تناسبك واطلبها دلوقتي على الواتساب.</p>
-            <a href="#catalog" class="btn-primary">تصفح الموتسيكلات</a>
+            <h1 data-i18n="hero_title">اركب مكنتك الصح مع <span>Auto Dersh</span></h1>
+            <p data-i18n="hero_desc">أقوى تشكيلة موتسيكلات في مصر بأفضل الأسعار وحالة الزيرو. اختار الماركة اللي تناسبك واطلبها دلوقتي على الواتساب.</p>
+            <a href="#catalog" class="btn-primary" data-i18n="hero_btn">تصفح الموتسيكلات</a>
         </div>
     </section>
 
     <!-- قسم الكتالوج والتقسيمات -->
     <section id="catalog" class="catalog container">
-        <h2 class="section-title">تشكيلة <span>أبو درش</span></h2>
+        <h2 class="section-title" data-i18n="catalog_title">تشكيلة <span>Auto Dersh</span></h2>
         
         <!-- أزرار التقسيمات -->
         <div class="filters">
-            <button class="filter-btn active" data-category="all">الكل</button>
-            <button class="filter-btn" data-category="dayun">دايون (Dayun)</button>
-            <button class="filter-btn" data-category="hogan">هوجان (Hogan)</button>
-            <button class="filter-btn" data-category="benelli">بينيلي (Benelli)</button>
-            <button class="filter-btn" data-category="halawa">حلاوة (Halawa)</button>
-            <button class="filter-btn" data-category="keeway">كي واي (Keeway)</button>
-            <button class="filter-btn" data-category="sym">اس واي ام (SYM)</button>
+            <button class="filter-btn active" data-category="all" data-i18n="cat_all">الكل</button>
+            <button class="filter-btn" data-category="dayun" data-i18n="cat_dayun">دايون (Dayun)</button>
+            <button class="filter-btn" data-category="hogan" data-i18n="cat_hogan">هوجان (Hogan)</button>
+            <button class="filter-btn" data-category="benelli" data-i18n="cat_benelli">بينيلي (Benelli)</button>
+            <button class="filter-btn" data-category="halawa" data-i18n="cat_halawa">حلاوة (Halawa)</button>
+            <button class="filter-btn" data-category="keeway" data-i18n="cat_keeway">كي واي (Keeway)</button>
+            <button class="filter-btn" data-category="sym" data-i18n="cat_sym">اس واي ام (SYM)</button>
         </div>
 
-        <!-- شبكة الموتسيكلات (بتتعبى أوتوماتيك من app.js) -->
+        <!-- شبكة الموتسيكلات -->
         <div class="bikes-grid" id="bikesGrid"></div>
     </section>
 
@@ -55,27 +62,27 @@
     <footer id="contact">
         <div class="container footer-content">
             <div class="footer-brand">
-                <h3>أبو درش <span>للموتسيكلات</span></h3>
-                <p>ثقة وجودة في عالم الموتسيكلات. كلمنا أو زورنا في المعرض.</p>
+                <h3>Auto <span>Dersh</span></h3>
+                <p data-i18n="footer_desc">ثقة وجودة في عالم الموتسيكلات. كلمنا أو زورنا في المعرض.</p>
             </div>
             
             <div class="social-links">
-                <!-- حط لينك الفيسبوك مكان علامة الـ # -->
                 <a href="#" target="_blank" aria-label="Facebook" class="social-icon">
                     <i class="fab fa-facebook-f"></i>
                 </a>
-                <!-- حط لينك الانستجرام مكان علامة الـ # -->
                 <a href="#" target="_blank" aria-label="Instagram" class="social-icon">
                     <i class="fab fa-instagram"></i>
                 </a>
-                <!-- حط رقم الواتساب مكان الرقم اللي تحت (بصيغة 201xxxxxxxxx) -->
+                <a href="#" target="_blank" aria-label="TikTok" class="social-icon">
+                    <i class="fab fa-tiktok"></i>
+                </a>
                 <a href="https://wa.me/201000000000" target="_blank" aria-label="WhatsApp" class="social-icon">
                     <i class="fab fa-whatsapp"></i>
                 </a>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>جميع الحقوق محفوظة © 2026 معرض أبو درش للموتسيكلات</p>
+            <p data-i18n="footer_copy">جميع الحقوق محفوظة © 2026 Auto Dersh للموتسيكلات</p>
         </div>
     </footer>
 
