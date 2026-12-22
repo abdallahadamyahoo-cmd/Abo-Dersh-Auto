@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | أبو درش للموتسيكلات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --white: #ffffff;
+            --off-white: #f4f5f7;
+            --gold: #c59b27;
+            --gold-dark: #9e7513;
+            --gold-gradient: linear-gradient(135deg, #d4af37 0%, #aa7c11 100%);
+            --dark: #18181b;
+            --gray: #52525b;
+            --border: #e5e7eb;
+            --danger: #dc2626;
+            --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.08);
+            --shadow-gold: 0 8px 20px rgba(170, 124, 17, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--off-white);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        /* الهيدر */
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            width: 92%;
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .logo span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn-outline {
+            text-decoration: none;
+            color: var(--dark);
+            border: 1px solid var(--border);
+            padding: 7px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: var(--white);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold-dark);
+        }
+
+        /* كارت تسجيل الدخول */
+        .login-wrapper {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: var(--white);
+            width: 100%;
+            max-width: 420px;
+            padding: 35px 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            text-align: center;
+        }
+
+        .login-card h2 {
+            font-size: 1.6rem;
+            margin-bottom: 6px;
+        }
+
+        .login-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        /* الفورم والكروت */
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.25s ease;
+            background-color: #fafafa;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--gold);
+            background-color: var(--white);
+        }
+
+        .btn-gold {
+            background: var(--gold-gradient);
+            color: var(--white);
+            border: none;
+            padding: 12px 26px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow-gold);
+            transition: transform 0.2s ease;
+            width: 100%;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+        }
+
+        /* الجدول */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: right;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f8f6f0;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        td {
+            font-size: 0.93rem;
+            color: var(--gray);
+        }
+
+        .bike-name-cell {
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .badge {
+            background: var(--gold-gradient);
+            color: var(--white);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: var(--danger);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: background 0.2s ease;
+        }
+
+        .btn-delete:hover {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .msg {
+            font-size: 0.88rem;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .msg.error { color: var(--danger); }
+        .msg.success { color: #16a34a; }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة تسجيل الدخول -->
+    <div id="loginSection" class="login-wrapper">
+        <div class="login-card">
+            <h2 class="logo">أبو درش <span>إدارة المعرض</span></h2>
+            <p>سجّل دخول عشان تضيف أو تعدل الموتسيكلات</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="loginEmail" placeholder="admin@abudarsh.com" required>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-gold">دخول</button>
+                <div id="loginMsg" class="msg error"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- لوحة التحكم الرئيسية -->
+    <div id="dashboardSection" class="hidden">
+        <header>
+            <div class="nav-container">
+                <a href="index.html" class="logo">أبو درش <span>لوحة التحكم</span></a>
+                <div class="header-actions">
+                    <a href="index.html" class="btn-outline" target="_blank">عرض الموقع</a>
+                    <button id="logoutBtn" class="btn-outline">خروج</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- فورم إضافة موتسيكل جديد -->
+            <div class="card">
+                <h2>إضافة موتسيكل جديد</h2>
+                <form id="addBikeForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>اسم الموتسيكل</label>
+                            <input type="text" id="bikeName" placeholder="مثال: دايون 40" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الماركة / القسم</label>
+                            <select id="bikeCategory" required>
+                                <option value="dayun">دايون (Dayun)</option>
+                                <option value="hogan">هوجان (Hogan)</option>
+                                <option value="benelli">بينيلي (Benelli)</option>
+                                <option value="halawa">حلاوة (Halawa)</option>
+                                <option value="keeway">كي واي (Keeway)</option>
+                                <option value="sym">اس واي ام (SYM)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>المواصفات</label>
+                            <input type="text" id="bikeSpecs" placeholder="مثال: 200 سي سي • باكم خلفي" required>
+                        </div>
+                        <div class="form-group">
+                            <label>السعر</label>
+                            <input type="text" id="bikePrice" placeholder="مثال: 45,000 جنيه أو تواصل معنا" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>رابط الصورة (اختياري)</label>
+                        <input type="url" id="bikeImage" placeholder="https://example.com/bike.jpg">
+                    </div>
+                    <button type="submit" class="btn-gold">إضافة الموتسيكل للموقع</button>
+                    <div id="addMsg" class="msg success"></div>
+                </form>
+            </div>
+
+            <!-- قائمة الموتسيكلات الحالية -->
+            <div class="card">
+                <h2>الموتسيكلات المعروضة حالياً</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الاسم</th>
+                                <th>القسم</th>
+                                <th>المواصفات</th>
+                                <th>السعر</th>
+                                <th>إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminBikesTable">
+                            <!-- بتتعبى أوتوماتيك من admin.js أو Firebase -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
