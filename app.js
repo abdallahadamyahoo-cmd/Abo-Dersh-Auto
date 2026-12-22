@@ -1,10 +1,10 @@
-
+//
 const whatsappNumber = "201142871233";
 
 let currentLang = "ar";
 let currentCategory = "all";
 
-
+// نصوص الترجمة (عربي / إنجليزي)
 const translations = {
     ar: {
         nav_models: "الموديلات",
@@ -21,6 +21,7 @@ const translations = {
         cat_keeway: "كي واي (Keeway)",
         cat_sym: "اس واي ام (SYM)",
         footer_desc: "ثقة وجودة في عالم الموتسيكلات. كلمنا أو زورنا في المعرض.",
+        footer_address: "شارع 6 أكتوبر، بجوار مسجد البقيع",
         footer_copy: "جميع الحقوق محفوظة © 2026 Auto Dersh للموتسيكلات",
         btn_wa: "اسأل على الواتساب",
         price_contact: "السعر: تواصل معنا"
@@ -40,6 +41,7 @@ const translations = {
         cat_keeway: "Keeway",
         cat_sym: "SYM",
         footer_desc: "Trust and quality in the world of motorcycles. Contact or visit us.",
+        footer_address: "6 October St, next to Al-Baqi Mosque",
         footer_copy: "All rights reserved © 2026 Auto Dersh Motorcycles",
         btn_wa: "Ask on WhatsApp",
         price_contact: "Price: Contact us"
