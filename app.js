@@ -1,10 +1,10 @@
-// رقم الواتساب الخاص بالمعرض (غيره برقمك بصيغة 201xxxxxxxxx)
-const whatsappNumber = "201000000000";
+
+const whatsappNumber = "201142871233";
 
 let currentLang = "ar";
 let currentCategory = "all";
 
-// نصوص الترجمة (عربي / إنجليزي)
+
 const translations = {
     ar: {
         nav_models: "الموديلات",
